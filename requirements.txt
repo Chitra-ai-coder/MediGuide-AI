@@ -1,0 +1,25 @@
+# --- FastAPI Backend & Server ---
+fastapi
+uvicorn[standard]
+jinja2
+python-multipart
+
+# --- AI Agents, LLMs & External APIs ---
+google-genai
+groq
+requests
+python-dotenv
+
+# --- Semantic Search, NLP & Embeddings ---
+torch
+transformers
+rapidfuzz
+tqdm
+
+# --- ML, Deep Learning & Data Processing ---
+tensorflow
+scikit-learn
+joblib
+numpy
+pandas
+pillow

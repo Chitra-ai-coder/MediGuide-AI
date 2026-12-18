@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediGuide AI - Enterprise Clinical Intelligence Hub</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="/static/styles.css?v=3">
+</head>
+<body data-active-bg="landing">
+
+    <!-- Dynamic Blurred Background Layers (GPU Accelerated Cross-Fade) -->
+    <div class="bg-layer bg-landing"></div>
+    <div class="bg-layer bg-home"></div>
+    <div class="bg-layer bg-about"></div>
+    <div class="bg-layer bg-rx"></div>
+    <div class="bg-layer bg-heart"></div>
+    <div class="bg-layer bg-pcos"></div>
+    <div class="bg-layer bg-skin"></div>
+    <div class="bg-layer bg-diet"></div>
+    
+    <div class="bg-overlay"></div>
+
+    <!-- 1. LANDING PAGE VIEW -->
+    <div id="view-landing" class="view-container active">
+        <!-- The container MUST wrap all the elements -->
+        <div class="landing-content animate-pop">
+            <div class="landing-icon-wrapper">
+                <span class="landing-icon">⚕️</span>
+            </div>
+            <div class="enterprise-badge">Enterprise Diagnostic Suite</div>
+            
+            <h1>MediGuide AI</h1>
+            
+            <p class="landing-desc">Next-generation multi-agent clinical diagnostic intelligence. Engineered for rapid risk triaging across dermatology, cardiology, endocrinology, nutrition planning, and automated prescription OCR parsing.</p>
+            
+            <!-- Updated Button: Routes to the About/Architecture page first -->
+            <button class="btn-glow" onclick="switchView('view-about', 'about')">Initialize Architecture <span class="btn-arrow">→</span></button>
+        </div>
+    </div>
+
+    <!-- 2. HOME PAGE (MODULE SELECTION) VIEW -->
+    <div id="view-home" class="view-container">
+        <nav class="home-navbar glass-panel">
+            <div class="nav-logo" onclick="switchView('view-landing', 'landing')" style="cursor:pointer;">
+                <span class="nav-logo-icon">⚕️</span> 
+                <span class="gradient-text">MediGuide AI</span>
+            </div>
+            <div class="nav-center">
+                <div class="nav-pill active-nav" onclick="switchView('view-home', 'home')">Diagnostic Modules</div>
+                <div class="nav-pill" onclick="switchView('view-about', 'about')">System Architecture</div>
+            </div>
+            <div class="nav-right">
+                <div class="nav-avatar" title="Dr. Admin">M</div>
+            </div>
+        </nav>
+
+        <div class="home-wrapper">
+            <div class="home-header text-center animate-fade-up">
+                <h2 class="gradient-text">Clinical Decision Support Systems</h2>
+                <p>Select a specialized AI agent module to initiate diagnostic assessment.</p>
+            </div>
+            
+            <div class="feature-grid animate-fade-up" style="animation-delay: 0.1s;">
+                <!-- Prescription Agent Card -->
+                <div class="feature-card glass-card" onclick="openModule('rx-agent', 'rx')">
+                    <div class="card-icon-wrapper">
+                        <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="url(#purple-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <defs><linearGradient id="purple-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#9f1239" /><stop offset="100%" stop-color="#e11d48" /></linearGradient></defs>                            
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                        </svg>
+                    </div>
+                    <div class="card-tag">OCR WORKFLOW</div>
+                    <h3>Prescription Agent</h3>
+                    <p>Multi-agent OCR pipeline for parsing handwritten prescriptions and finding generic alternatives.</p>
+                    <button class="btn-outline mt-auto">Launch Module</button>
+                </div>
+
+                <!-- Cardio Predictor Card -->
+                <div class="feature-card glass-card" onclick="openModule('heart-agent', 'heart')">
+                    <div class="card-icon-wrapper">
+                        <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="url(#purple-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20.42 4.58a5.4 5.4 0 0 0-7.65 0l-.77.78-.77-.78a5.4 5.4 0 0 0-7.65 0C1.46 6.7 1.33 10.28 4 13l8 8 8-8c2.67-2.72 2.54-6.3.42-8.42z"></path>
+                            <path d="M3.5 12h3l2-4 3 9 2-5h5"></path>
+                        </svg>
+                    </div>
+                    <div class="card-tag">CARDIOLOGY</div>
+                    <h3>Cardio Predictor</h3>
+                    <p>Analyzes clinical vitals and ECG telemetry data to predict cardiovascular disease risk.</p>
+                    <button class="btn-outline mt-auto">Launch Module</button>
+                </div>
+
+                <!-- PCOS Detector Card -->
+                <div class="feature-card glass-card" onclick="openModule('pcos-agent', 'pcos')">
+                    <div class="card-icon-wrapper">
+                        <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="url(#purple-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22v-3"></path><path d="M12 5V2"></path>
+                            <circle cx="12" cy="12" r="7"></circle>
+                            <circle cx="12" cy="12" r="2"></circle>
+                        </svg>
+                    </div>
+                    <div class="card-tag">ENDOCRINOLOGY</div>
+                    <h3>PCOS Detector</h3>
+                    <p>Evaluates gynecological markers, hormonal assays, and pelvic ultrasound metrics.</p>
+                    <button class="btn-outline mt-auto">Launch Module</button>
+                </div>
+
+                <!-- Skin Lesion CNN Card -->
+                <div class="feature-card glass-card" onclick="openModule('skin-agent', 'skin')">
+                    <div class="card-icon-wrapper">
+                        <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="url(#purple-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 3h18v18H3zM3 9h18M9 3v18"></path>
+                            <circle cx="14" cy="14" r="3"></circle>
+                        </svg>
+                    </div>
+                    <div class="card-tag">DERMATOLOGY CNN</div>
+                    <h3>Skin Lesion Analyzer</h3>
+                    <p>Dermatoscopic image evaluation for HAM10000 carcinoma and melanoma classification.</p>
+                    <button class="btn-outline mt-auto">Launch Module</button>
+                </div>
+
+                <!-- Diet Planner Card -->
+                <div class="feature-card glass-card" onclick="openModule('diet-agent', 'diet')">
+                    <div class="card-icon-wrapper">
+                        <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="url(#purple-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z"></path>
+                            <path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"></path>
+                            <path d="M12 2v2"></path>
+                        </svg>
+                    </div>
+                    <div class="card-tag">NUTRITION AI</div>
+                    <h3>Diet Planner</h3>
+                    <p>Generates personalized, region-specific clinical meal plans using metabolic math and Groq LLM.</p>
+                    <button class="btn-outline mt-auto">Launch Module</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. ABOUT PAGE VIEW (Enterprise Revamp) -->
+    <div id="view-about" class="view-container">
+        <!-- Top Navigation Panel -->
+        <nav class="home-navbar glass-panel">
+            <div class="nav-logo" onclick="switchView('view-landing', 'landing')" style="cursor:pointer;">
+                <span class="nav-logo-icon">⚕️</span> 
+                <span class="gradient-text">MediGuide AI</span>
+            </div>
+            <div class="nav-center">
+                <div class="nav-pill" onclick="switchView('view-home', 'home')">Diagnostic Modules</div>
+                <div class="nav-pill active-nav" onclick="switchView('view-about', 'about')">System Architecture</div>
+            </div>
+            <div class="nav-right">
+                <div class="nav-avatar">M</div>
+            </div>
+        </nav>
+
+        <div class="about-wrapper animate-fade-up">
+            <!-- Enterprise Header -->
+            <div class="about-header-section">
+                <span class="enterprise-badge">Technical Overview</span>
+                <h2>Enterprise Clinical Intelligence</h2>
+                <p>MediGuide AI orchestrates multiple autonomous AI specialist agents within a unified FastAPI asynchronous backbone, providing instantaneous clinical screening with strict OOD safety validation.</p>
+            </div>
+            
+            <!-- Professional Feature Grid -->
+            <div class="enterprise-tech-grid">
+                <div class="enterprise-tech-card glass-card">
+                    <div class="tech-icon-svg">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"></path>
+                            <path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"></path>
+                        </svg>
+                    </div>
+                    <h3>Deep Learning Core</h3>
+                    <p>Specialized MobileNetV2 convolutional networks and gradient boosted decision ensembles trained on gold-standard clinical datasets.</p>
+                </div>
+                
+                <div class="enterprise-tech-card glass-card">
+                    <div class="tech-icon-svg">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                        </svg>
+                    </div>
+                    <h3>Asynchronous API</h3>
+                    <p>High-performance FastAPI engine optimized for low-latency batch processing, enabling rapid inference across multiple concurrent agents.</p>
+                </div>
+                
+                <div class="enterprise-tech-card glass-card">
+                    <div class="tech-icon-svg">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            <path d="m9 12 2 2 4-4"></path>
+                        </svg>
+                    </div>
+                    <h3>Safety Gatekeepers</h3>
+                    <p>Strict out-of-distribution (OOD) filters and deterministic fallbacks reject non-medical inputs to preserve diagnostic integrity.</p>
+                </div>
+            </div>
+
+            <!-- Call To Action Panel -->
+            <div class="about-cta-panel glass-panel">
+                <h3>Ready to initiate diagnostic assessment?</h3>
+                <!-- Button to visit Diagnosis Modules -->
+                <button class="btn-glow" onclick="switchView('view-home', 'home')">Launch Diagnostic Modules <span class="btn-arrow">→</span></button>
+                
+                <div class="developer-credit">
+                    <p>Principal Architect & Lead Engineer: <strong>Chitrabhanu Hazra</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. DASHBOARD / WORKING VIEW -->
+    <div id="view-dashboard" class="view-container">
+        <header class="top-header glass-panel animate-fade-down">
+            <div class="logo-section">
+                <button class="icon-btn" onclick="switchView('view-home', 'home')" title="Return to Hub">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                </button>
+                <div>
+                    <h1 class="gradient-text text-lg">MediGuide AI</h1>
+                    <p class="text-xs font-bold text-muted">Clinical Operations Console</p>
+                </div>
+            </div>
+            <div class="api-status">
+                <span class="status-dot"></span> Secure API Connected
+            </div>
+        </header>
+
+        <main class="dashboard-grid animate-fade-up">
+            <!-- LEFT PANEL: CLINICAL INPUTS -->
+            <section class="input-panel glass-panel">
+                
+                <!-- Skin Lesion Tab -->
+                <div id="skin-agent" class="tab-content">
+                    <h2 class="section-title">Skin Lesion Analysis</h2>
+                    <p class="subtitle">Upload high-resolution dermatoscopic imagery for CNN classification.</p>
+                    <div class="upload-box" onclick="document.getElementById('skin-image').click()">
+                        <input type="file" id="skin-image" accept="image/*" onchange="previewSkinImage(event)">
+                        <div id="skin-upload-placeholder">
+                            <span class="upload-icon">🔬</span>
+                            <span class="upload-text">Upload Dermatoscope Photograph</span>
+                        </div>
+                        <img id="skin-image-preview" class="hidden" alt="Skin Preview">
+                    </div>
+                    <button class="btn-glow w-full mt-4" onclick="analyzeSkinLesion()">Run Dermatoscope Inference</button>
+                </div>
+
+                <!-- Cardio Predictor Tab -->
+                <div id="heart-agent" class="tab-content">
+                    <h2 class="section-title">Cardiovascular Assessment</h2>
+                    <p class="subtitle">Input patient hemodynamic vitals and clinical biomarker data.</p>
+                    <div class="form-grid">
+                        <div class="input-group"><label>Age (yrs)</label><input type="number" id="h-age" placeholder="e.g. 45"></div>
+                        <div class="input-group"><label>Sex</label><select id="h-sex"><option value="M">Male</option><option value="F">Female</option></select></div>
+                        <div class="input-group"><label>Chest Pain Type</label><select id="h-cpt"><option value="ATA">Atypical Angina</option><option value="NAP">Non-Anginal Pain</option><option value="ASY">Asymptomatic</option><option value="TA">Typical Angina</option></select></div>
+                        <div class="input-group"><label>Resting Systolic BP (mmHg) [Normal: 90-120]</label><input type="number" id="h-bp" placeholder="e.g. 120"></div>
+                        <div class="input-group"><label>Cholesterol (mg/dL) [Normal: &lt; 200]</label><input type="number" id="h-chol" placeholder="e.g. 180"></div>
+                        <div class="input-group"><label>Fasting Blood Sugar</label><select id="h-fbs"><option value="0">Normal (&lt; 120)</option><option value="1">Elevated (&gt; 120)</option></select></div>
+                        <div class="input-group"><label>Resting ECG</label><select id="h-ecg"><option value="Normal">Normal</option><option value="ST">ST-T Abnormality</option><option value="LVH">Left Ventricular Hypertrophy</option></select></div>
+                        <div class="input-group"><label>Max Heart Rate [Typical: 60-200]</label><input type="number" id="h-hr" placeholder="e.g. 150"></div>
+                        <div class="input-group"><label>Exercise Angina</label><select id="h-angina"><option value="N">No</option><option value="Y">Yes</option></select></div>
+                        <div class="input-group"><label>Oldpeak [Range: 0.0 - 6.0]</label><input type="number" step="0.1" id="h-oldpeak" placeholder="e.g. 1.5"></div>
+                        <div class="input-group"><label>ST Slope</label><select id="h-slope"><option value="Up">Up-sloping</option><option value="Flat">Flat</option><option value="Down">Down-sloping</option></select></div>
+                    </div>
+                    <button class="btn-glow w-full mt-4" onclick="analyzeHeart()">Execute Cardiac Risk Model</button>
+                </div>
+
+                <!-- PCOS Detector Tab -->
+                <div id="pcos-agent" class="tab-content">
+                    <h2 class="section-title">PCOS Diagnostic Screening</h2>
+                    <p class="subtitle">Enter endocrinological assays and pelvic ultrasound follicle metrics.</p>
+                    <div class="form-grid pcos-grid">
+                        <div class="input-group"><label>Age (yrs)</label><input type="number" id="p-age" placeholder="28"></div>
+                        <div class="input-group"><label>Weight (Kg)</label><input type="number" id="p-weight" placeholder="60"></div>
+                        <div class="input-group"><label>Height (Cm)</label><input type="number" id="p-height" placeholder="160"></div>
+                        <div class="input-group"><label>Cycle Regularity</label><select id="p-cycle"><option value="2">Regular</option><option value="4">Irregular</option></select></div>
+                        <div class="input-group"><label>Period Length (Days) [Normal: 3 - 7]</label><input type="number" step="0.1" id="p-cycle-length" placeholder="e.g. 5.0"></div>
+                        <div class="input-group"><label>Weight Gain</label><select id="p-gain"><option value="0">No</option><option value="1">Yes</option></select></div>
+                        <div class="input-group"><label>Skin Darkening</label><select id="p-darkening"><option value="0">No</option><option value="1">Yes</option></select></div>
+                        <div class="input-group"><label>Hair Growth/Loss</label><select id="p-hair"><option value="0">No</option><option value="1">Yes</option></select></div>
+                        <div class="input-group"><label>Acne/Pimples</label><select id="p-pimples"><option value="0">No</option><option value="1">Yes</option></select></div>
+                        <div class="input-group"><label>FSH (mIU/mL) [Normal: 3.0 - 10.0]</label><input type="number" step="0.1" id="p-fsh" placeholder="5.2"></div>
+                        <div class="input-group"><label>LH (mIU/mL) [Normal: 2.0 - 10.0]</label><input type="number" step="0.1" id="p-lh" placeholder="2.8"></div>
+                        <div class="input-group"><label>I beta-HCG (mIU/mL) [Normal: &lt; 5.0]</label><input type="number" step="0.01" id="p-bhcg-1" placeholder="e.g. 1.99"></div>
+                        <div class="input-group"><label>II beta-HCG (mIU/mL) [Normal: &lt; 5.0]</label><input type="number" step="0.01" id="p-bhcg-2" placeholder="e.g. 1.99"></div>
+                        <div class="input-group"><label>TSH (mIU/L) [Normal: 0.4 - 4.0]</label><input type="number" step="0.1" id="p-tsh" placeholder="e.g. 2.2"></div>
+                        <div class="input-group"><label>Follicle Count (L) [Normal: &lt; 12]</label><input type="number" id="p-foll-l" placeholder="14"></div>
+                        <div class="input-group"><label>Follicle Count (R) [Normal: &lt; 12]</label><input type="number" id="p-foll-r" placeholder="14"></div>
+                        <div class="input-group"><label>Avg Follicle Size (L) (mm) [Normal: 2.0 - 9.0]</label><input type="number" step="0.1" id="p-foll-size-l" placeholder="15"></div>
+                        <div class="input-group"><label>Avg Follicle Size (R) (mm) [Normal: 2.0 - 9.0]</label><input type="number" step="0.1" id="p-foll-size-r" placeholder="15"></div>
+                        <div class="input-group"><label>Fast Food Consumption</label><select id="p-fast-food"><option value="0">No / Rarely</option><option value="1">Yes / Frequently</option></select></div>
+                        <div class="input-group"><label>Regular Exercise</label><select id="p-exercise"><option value="0">No</option><option value="1">Yes</option></select></div>
+                        <div class="input-group"><label>Random Blood Sugar (mg/dL) [Normal: &lt; 140]</label><input type="number" step="0.1" id="p-rbs" placeholder="e.g. 95.0"></div>
+                    </div>
+                    <button class="btn-glow w-full mt-4" onclick="analyzePCOS()">Evaluate Endocrine Markers</button>
+                </div>
+
+                <!-- Prescription OCR Tab -->
+                <div id="rx-agent" class="tab-content">
+                    <h2 class="section-title">Prescription OCR Parser</h2>
+                    <p class="subtitle">Upload handwritten physician prescription for multi-agent OCR extraction.</p>
+                    <div class="upload-box" onclick="document.getElementById('rx-image').click()">
+                        <input type="file" id="rx-image" accept="image/*" onchange="previewRxImage(event)">
+                        <div id="rx-upload-placeholder">
+                            <span class="upload-icon">📄</span>
+                            <span class="upload-text">Upload Prescription Document</span>
+                        </div>
+                        <img id="rx-image-preview" class="hidden" alt="Rx Preview">
+                    </div>
+                    <button class="btn-glow w-full mt-4" onclick="analyzeRx()">Run Multi-Agent OCR & Pricing</button>
+                </div>
+
+                <!-- Diet Planner Tab -->
+                <div id="diet-agent" class="tab-content">
+                    <h2 class="section-title">Clinical Diet Planner</h2>
+                    <p class="subtitle">Generate a targeted metabolic meal plan via Groq AI.</p>
+                    <div class="form-grid">
+                        <div class="input-group"><label>Age (yrs)</label><input type="number" id="d-age" placeholder="e.g. 30"></div>
+                        <div class="input-group"><label>Weight (Kg)</label><input type="number" id="d-weight" placeholder="e.g. 70"></div>
+                        <div class="input-group"><label>Height (Cm)</label><input type="number" id="d-height" placeholder="e.g. 170"></div>
+                        <div class="input-group"><label>Sex</label><select id="d-sex"><option value="M">Male</option><option value="F">Female</option></select></div>
+                        <div class="input-group">
+                            <label>Activity Level</label>
+                            <select id="d-activity">
+                                <option value="sedentary">Sedentary (Little/No Exercise)</option>
+                                <option value="light">Light (1-3 days/wk)</option>
+                                <option value="moderate">Moderate (3-5 days/wk)</option>
+                                <option value="active">Active (6-7 days/wk)</option>
+                                <option value="very_active">Very Active (Physical Job)</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Goal</label>
+                            <select id="d-goal">
+                                <option value="maintenance">Maintenance</option>
+                                <option value="weight_loss">Weight Loss</option>
+                                <option value="weight_gain">Weight Gain</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Dietary Preference</label>
+                            <select id="d-preference">
+                                <option value="Strict Vegetarian">Vegetarian (No Egg/Meat)</option>
+                                <option value="Eggetarian">Eggetarian (Eggs, No Meat)</option>
+                                <option value="Non-Vegetarian">Non-Vegetarian</option>
+                                <option value="Vegan">Vegan</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Cuisine / Region</label>
+                            <select id="d-region">
+                                <option value="Indian">Indian</option>
+                                <option value="Bengali">Bengali / East Indian</option>
+                                <option value="Mediterranean">Mediterranean</option>
+                                <option value="Western">Western / Continental</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn-glow w-full mt-4" onclick="generateDiet()">Generate Meal Plan</button>
+                </div>
+            </section>
+
+            <!-- RIGHT PANEL: CLINICAL OUTPUT -->
+            <section class="output-panel glass-panel flex-col">
+                <div class="output-header">
+                    <h3 class="section-title m-0">Clinical Report</h3>
+                    <span id="status-badge" class="badge">Awaiting Input</span>
+                </div>
+                
+                <div id="result-card" class="result-card hidden">
+                    <div class="result-header">
+                        <p id="result-condition" class="result-condition">EVALUATION</p>
+                        <h2 id="result-tier" class="result-tier">RISK TIER</h2>
+                        <p class="result-stat"><span id="result-class">None</span></p>
+                    </div>
+                    
+                    <div class="chart-wrapper">
+                        <canvas id="resultChart"></canvas>
+                        <div class="chart-center">
+                            <span id="chart-center-val" class="chart-percent">0%</span>
+                            <span id="chart-center-label" class="chart-label">Risk</span>
+                        </div>
+                    </div>
+
+                    <div class="recommendation-box">
+                        <h4 id="rec-box-title">Clinical Recommendation</h4>
+                        <div id="result-rec" class="result-rec">Assessment pending.</div>
+                    </div>
+                </div>
+
+                <div id="empty-state" class="empty-state">
+                    <div class="empty-icon">📊</div>
+                    <p>Execute a diagnostic tool on the left console to generate the certified clinical report.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/static/script.js?v=3"></script>
+</body>
+</html>
